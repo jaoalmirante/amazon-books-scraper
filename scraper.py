@@ -20,7 +20,10 @@ def criar_browser() -> tuple:
         args=[
             "--no-sandbox",
             "--disable-setuid-sandbox",
-            "--disable-blink-features=AutomationControlled"
+            "--disable-blink-features=AutomationControlled",
+            "--disable-dev-shm-usage",
+            "--disable-gpu",
+            "--single-process"
         ]
     )
 
@@ -65,11 +68,12 @@ def buscar_pagina(page: Page, url: str) -> str | None:
             page.wait_for_selector("h2.a-text-normal span", timeout=20000)
         except Exception:
             logger.warning("wait_for_selector expirou — tentando continuar mesmo assim")
+            espera_humana(3.0, 5.0)
 
         page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
         espera_humana(1.5, 2.5)
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        espera_humana(1.0, 2.0)
+        espera_humana(2.0, 3.0)
         html = page.content()
 
         if "captcha" in html.lower():
