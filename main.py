@@ -1,8 +1,12 @@
 import logging
 import time
+from dotenv import load_dotenv
 from scraper import criar_browser, buscar_pagina, fechar_browser, BASE_URL
 from parser import parse_livros, get_proxima_pagina
 from storage import salvar_tudo
+from auth import fazer_login, salvar_cookies, carregar_cookies
+
+load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,6 +27,13 @@ def coletar_livros() -> list[dict]:
     pagina = 1
 
     try:
+        if not carregar_cookies(page):
+            sucesso = fazer_login(page)
+            if not sucesso:
+                logger.error("Login falhou — verifique os screenshots em output/")
+                return []
+            salvar_cookies(page)
+
         while url_atual and pagina <= MAX_PAGINAS:
             logger.info(f"Coletando página {pagina} — {url_atual}")
 

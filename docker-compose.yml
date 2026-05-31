@@ -3,6 +3,7 @@ services:
     build: .
     volumes:
       - ./output:/app/output
+      - ./.env:/app/.env
     environment:
       - PYTHONUNBUFFERED=1
       - TZ=America/Recife

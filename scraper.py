@@ -22,8 +22,7 @@ def criar_browser() -> tuple:
             "--disable-setuid-sandbox",
             "--disable-blink-features=AutomationControlled",
             "--disable-dev-shm-usage",
-            "--disable-gpu",
-            "--single-process"
+            "--disable-gpu"
         ]
     )
 
