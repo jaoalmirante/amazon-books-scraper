@@ -1,0 +1,8 @@
+services:
+  amazon-scraper:
+    build: .
+    volumes:
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=America/Recife
